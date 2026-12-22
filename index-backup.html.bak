@@ -1,0 +1,155 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FileHub - File Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2 class="logo">File<span>Hub</span></h2>
+
+        <p class="nav-heading">MENU</p>
+        <nav id="mainNav">
+            <a href="#" class="nav-link active" data-view="dashboard">ðŸ  Dashboard</a>fffff
+            <a href="#" class="nav-link" data-view="all">ðŸ“ All Files</a>
+            <a href="#" class="nav-link" data-view="recent">ðŸ•’ Recent</a>
+            <a href="#" class="nav-link" data-view="important">â­ Important</a>
+            <a href="#" class="nav-link" data-view="private">ðŸ”’ Private</a>
+        </nav>
+
+        <p class="nav-heading">CATEGORIES</p>
+        <nav id="categoryNav">
+            <a href="#" class="nav-link" data-view="work">ðŸ’¼ Work</a>
+            <a href="#" class="nav-link" data-view="study">ðŸ“š Study</a>
+            <a href="#" class="nav-link" data-view="life">ðŸŒ¿ Life</a>
+            <a href="#" class="nav-link" data-view="create">ðŸŽ¨ Create</a>
+        </nav>
+
+        <p class="nav-heading">FILE TYPES</p>
+        <nav id="typeNav">
+            <a href="#" class="nav-link" data-view="image">ðŸ–¼ Images</a>
+            <a href="#" class="nav-link" data-view="document">ðŸ“„ Documents</a>
+            <a href="#" class="nav-link" data-view="audio">ðŸŽµ Audio</a>
+            <a href="#" class="nav-link" data-view="video">ðŸŽ¬ Videos</a>
+            <a href="#" class="nav-link" data-view="other">ðŸ“¦ Others</a>
+        </nav>
+
+        <div class="folder-heading">
+            <p class="nav-heading">MY FOLDERS</p>
+            <button id="addFolderBtn" title="Add Folder">ï¼‹</button>
+        </div>
+        <nav id="folderList"></nav>
+
+        <div class="sidebar-bottom">
+            <a href="#" class="nav-link" data-view="trash">ðŸ—‘ Recently Deleted</a>
+            <p>FileHub Version 4.0</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p>Manage all your files in one place.</p>
+            </div>
+            <button id="themeBtn">ðŸŒ™ Dark Mode</button>
+        </header>
+
+        <section class="stats">
+            <div class="stat-card">
+                <span>ðŸ“ Total Files</span>
+                <h2 id="totalFiles">0</h2>
+            </div>
+            <div class="stat-card">
+                <span>ðŸ’¾ Storage Used</span>
+                <h2 id="storageUsed">0 KB</h2>
+            </div>
+            <div class="stat-card">
+                <span>â­ Important</span>
+                <h2 id="importantCount">0</h2>
+            </div>
+            <div class="stat-card">
+                <span>ðŸ—‘ Deleted</span>
+                <h2 id="deletedCount">0</h2>
+            </div>
+        </section>
+
+        <section class="upload-section" id="uploadSection">
+            <h2>Upload Your Files</h2>
+
+            <div class="upload-options">
+                <label for="categorySelect">Choose Category</label>
+                <select id="categorySelect">
+                    <option value="private">Private</option>
+                    <option value="work">Work</option>
+                    <option value="study">Study</option>
+                    <option value="life">Life</option>
+                    <option value="create">Create</option>
+                </select>
+
+                <label for="uploadFolderSelect">Choose Folder</label>
+                <select id="uploadFolderSelect">
+                    <option value="">No Folder</option>
+                </select>
+            </div>
+
+            <div class="drop-area" id="dropArea">
+                <div class="upload-icon">â˜ï¸</div>
+                <h3>Drag and Drop Files Here</h3>
+                <p>or select files from your device</p>
+
+                <input type="file" id="fileInput" multiple hidden>
+                <button id="browseBtn">Browse Files</button>
+                <p class="file-info">Images, Documents, Audio and Videos supported</p>
+            </div>
+
+            <p id="statusMessage"></p>
+        </section>
+
+        <section class="files-section" id="myFiles">
+            <div class="section-header">
+                <h2 id="filesHeading">My Files</h2>
+                <input type="search" id="searchInput" placeholder="Search files...">
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="image">Images</button>
+                <button class="filter-btn" data-filter="document">Documents</button>
+                <button class="filter-btn" data-filter="audio">Audio</button>
+                <button class="filter-btn" data-filter="video">Videos</button>
+                <button class="filter-btn" data-filter="other">Others</button>
+            </div>
+
+            <div class="file-grid" id="fileGrid">
+                <p class="empty-message">No files uploaded yet.</p>
+            </div>
+        </section>
+
+        <footer>
+            FileHub Â© 2026 | File Management System
+        </footer>
+
+    </main>
+</div>
+
+<!-- File Preview Window -->
+<dialog id="previewDialog">
+    <div class="preview-header">
+        <h2 id="previewTitle">File Preview</h2>
+        <button id="closePreviewBtn">âœ•</button>
+    </div>
+    <div id="previewContent"></div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
+
